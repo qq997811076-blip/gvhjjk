@@ -227,13 +227,13 @@ jobs:
           set -euo pipefail
           cd packages/android/app/build/outputs/apk/release
           SRC=$(ls *.apk | head -1)
-          mv "$SRC" "cfpilot-${{ steps.ver.outputs.version }}-android.apk"
+          mv "$SRC" "Cf-Edgetunnel-${{ steps.ver.outputs.version }}-android.apk"
           ls -la
 
       - name: 上传 APK（构建产物）
         uses: actions/upload-artifact@v4
         with:
-          name: CFPilot-android-${{ steps.ver.outputs.version }}
+          name: Cf-Edgetunnel-android-${{ steps.ver.outputs.version }}
           path: packages/android/app/build/outputs/apk/release/*.apk
           retention-days: 30
 
