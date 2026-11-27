@@ -51,7 +51,7 @@ Cloudflare API Token 具有对应账号范围内的读写权限。请妥善保�
 
 
 
-源代码引用 [CFPioot](https://github.com/xmwengxing/CFPilot)。
+源代码引用 [XMWENGXING](https://github.com/xmwengxing/CFPilot)。
 ---
 
 源代码引用 [cmliu](https://github.com/cmliu/edgetunnel))。
