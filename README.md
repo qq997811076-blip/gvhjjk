@@ -1,8 +1,3 @@
-# 项目来源
-
-本项目原始代码来源于 [CFPilot](https://github.com/xmwengxing/CFPilot)。
-
----
 
 一、 使用须知
 API Token 权限
@@ -48,3 +43,9 @@ Cloudflare API Token 具有对应账号范围内的读写权限。请妥善保�
 不要把 API Token、面板密码或其他凭据提交到 GitHub。
 
 如果怀疑 Token 泄露，应立即撤销并重新创建。
+
+
+
+
+源代码引用 [CFPilot](https://github.com/xmwengxing/CFPilot)。
+---
