@@ -12,9 +12,6 @@ API Token 权限
 
 3 Developer Platform / Pages / Edit —— 建/删 Pages 项目、上传内核、绑 KV、配环境变量
 
-可选
-
-· Account & Billing / Account API Tokens / Read —— 仅用于显示 Token 有效期
 
 
 
