@@ -1,4 +1,5 @@
-name: Extract Source to Root
+
+name: Move Source Contents to Root
 
 on:
   workflow_dispatch:
@@ -7,58 +8,59 @@ permissions:
   contents: write
 
 jobs:
-  extract:
+  move-source:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout main
         uses: actions/checkout@v4
         with:
           ref: main
 
-      - name: Find and extract source ZIP
+      - name: Move extracted files into repository root
         shell: bash
         run: |
           set -e
 
-          mapfile -t ZIP_FILES < <(find . -maxdepth 1 -type f -iname '*.zip')
+          # 找到根目录中唯一的源码外层文件夹
+          mapfile -t DIRS < <(
+            find . -mindepth 1 -maxdepth 1 -type d \
+              ! -name '.git' \
+              ! -name '.github'
+          )
 
-          if [ "${#ZIP_FILES[@]}" -ne 1 ]; then
-            echo "错误：主目录必须有且只有一个 ZIP 源码包"
+          if [ "${#DIRS[@]}" -ne 1 ]; then
+            echo "错误：根目录必须有且只有一个待整理的源码文件夹"
             exit 1
           fi
 
-          ZIP="${ZIP_FILES[0]}"
-          TEMP_DIR="$RUNNER_TEMP/source"
+          SOURCE_DIR="${DIRS[0]}"
 
-          mkdir -p "$TEMP_DIR"
-          unzip -q "$ZIP" -d "$TEMP_DIR"
+          # 将文件夹内部所有内容（包括隐藏文件）移动到根目录
+          shopt -s dotglob nullglob
+          ITEMS=("$SOURCE_DIR"/*)
 
-          ITEMS=("$TEMP_DIR"/* "$TEMP_DIR"/.[!.]* "$TEMP_DIR"/..?*)
-          ITEMS=("${ITEMS[@]}")
-
-          if [ "${#ITEMS[@]}" -eq 1 ] && [ -d "${ITEMS[0]}" ]; then
-            SOURCE_DIR="${ITEMS[0]}"
-          else
-            SOURCE_DIR="$TEMP_DIR"
+          if [ "${#ITEMS[@]}" -eq 0 ]; then
+            echo "错误：源码文件夹为空"
+            exit 1
           fi
 
-          rsync -a --exclude='.git' "$SOURCE_DIR/" ./
+          for ITEM in "${ITEMS[@]}"; do
+            NAME="$(basename "$ITEM")"
 
-      - name: Commit extracted source
-        shell: bash
+            if [ -e "./$NAME" ]; then
+              echo "错误：根目录已存在 $NAME，停止以避免覆盖"
+              exit 1
+            fi
+
+            mv "$ITEM" ./
+          done
+
+          rmdir "$SOURCE_DIR"
+
+      - name: Commit and push to main
         run: |
-          set -e
-
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
           git add -A
-
-          if git diff --cached --quiet; then
-            echo "没有检测到需要提交的变化"
-            exit 0
-          fi
-
-          git commit -m "Extract source archive into repository root"
+          git commit -m "Move source files into repository root"
           git push origin HEAD:main
