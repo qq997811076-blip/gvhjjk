@@ -1,3 +1,9 @@
+# 项目来源
+
+本项目原始代码来源于 [CFPilot](https://github.com/xmwengxing/CFPilot)。
+
+---
+
 一、 使用须知
 API Token 权限
 在 Cloudflare 控制台 → API Tokens 创建自定义 Token，按下面三项勾选（分类都是 Account，权限级别都是 **Read/**Edit）：
