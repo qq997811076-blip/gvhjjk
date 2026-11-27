@@ -2,13 +2,14 @@ api toen没问题情况下，部署不成功可能是网络抽风，就给apk挂
 
 一、 使用须知
 API Token 权限
-在 Cloudflare 控制台 → API Tokens 创建自定义 Token，按下面三项勾选（分类都是 Account，权限级别都是 **Read/**Edit）：
+在 Cloudflare 控制台 → API Tokens 创建自定义 Token。
 
-权限项（控制台显示名）	级别	分类	用途
-Account Settings	Read		读取账号列表（GET /accounts）
-Workers KV Storage	Edit	Developer Platform	建 KV、读写部署清单与 CONFIG
-Pages	Edit	Developer Platform	建/删 Pages 项目、上传内核、绑 KV、配环境变量、绑自定义域名
-Account API Tokens	Read	Account & Billing	可选，仅用于显示 Token 有效期
+必需
+· Account & Billing / Account Settings / Read —— 读取账号列表（GET /accounts）
+· Developer Platform / Workers KV Storage / Edit —— 建 KV、读写部署清单与 CONFIG
+· Developer Platform / Pages / Edit —— 建/删 Pages 项目、上传内核、绑 KV、配环境变量
+可选
+· Account & Billing / Account API Tokens / Read —— 仅用于显示 Token 有效期
 
 
 
