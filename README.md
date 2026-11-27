@@ -5,9 +5,12 @@ API Token 权限
 在 Cloudflare 控制台 → API Tokens 创建自定义 Token。
 
 必需
-· Account & Billing / Account Settings / Read —— 读取账号列表（GET /accounts）
-· Developer Platform / Workers KV Storage / Edit —— 建 KV、读写部署清单与 CONFIG
-· Developer Platform / Pages / Edit —— 建/删 Pages 项目、上传内核、绑 KV、配环境变量
+1 Account & Billing / Account Settings / Read —— 读取账号列表（GET /accounts）
+
+2 Developer Platform / Workers KV Storage / Edit —— 建 KV、读写部署清单与 CONFIG
+
+3 Developer Platform / Pages / Edit —— 建/删 Pages 项目、上传内核、绑 KV、配环境变量
+
 可选
 · Account & Billing / Account API Tokens / Read —— 仅用于显示 Token 有效期
 
